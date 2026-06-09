@@ -1,0 +1,240 @@
+/* Centers the content and provides breathing room */
+.movie-detail-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: calc(100vh - 70px); /* Adjust based on your HomeNav height */
+  background-color: #f8f9fa; /* Light background to make the card pop */
+}
+
+/* Constrains the card size and creates the layout */
+.movie-detail-card {
+  display: flex;
+  flex-direction: row;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  max-width: 900px; /* This stops it from taking the whole page */
+  width: 100%;
+}
+
+/* Image Section */
+.movie-image-section {
+  flex: 0 0 40%; /* Takes up 40% of the card width */
+  background-color: #e9ecef;
+}
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Info Section */
+.movie-info-section {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-title {
+  margin: 0 0 15px 0;
+  font-size: 2rem;
+  color: #333;
+}
+
+/* Tags */
+.movie-tags {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  background-color: #e2e8f0;
+  color: #475569;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Description */
+.movie-description {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Details List */
+.movie-details-list {
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 8px;
+}
+
+.detail-item:last-child {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #333;
+}
+
+.detail-value {
+  color: #475569;
+  text-align: right;
+}
+
+.sold-out-text {
+  color: #ef4444;
+  font-weight: bold;
+}
+
+/* Button */
+.book-btn {
+  background-color: #dc2626; /* Adjust to match your theme (e.g., TicketHub Red) */
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: auto; /* Pushes button to bottom if content is short */
+}
+
+.book-btn:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.book-btn:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Status Messages */
+.status-message {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.2rem;
+  color: #64748b;
+}
+
+.error-text {
+  color: #ef4444;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .movie-detail-card {
+    flex-direction: column; /* Stacks image on top of text on small screens */
+  }
+
+  .movie-image-section {
+    flex: auto;
+    max-height: 400px;
+  }
+
+  .movie-info-section {
+    padding: 24px;
+  }
+}
+.price-text {
+  font-weight: 700;
+  color: #10b981; /* Fresh emerald green for price metrics */
+  font-size: 1.1rem;
+}
+
+/* Inline Booking Form layout styling */
+.booking-form-inline {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px dashed #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ticket-qty-selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ticket-qty-selector label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.ticket-qty-selector input {
+  width: 70px;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.total-breakdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f0fdf4;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #bbf7d0;
+}
+
+.total-breakdown span {
+  color: #166534;
+  font-weight: 500;
+}
+
+.total-breakdown strong {
+  font-size: 1.3rem;
+  color: #14532d;
+}
+
+.booking-action-row {
+  display: flex;
+  gap: 10px;
+}
+
+.cancel-btn {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 14px 20px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+
+.booking-form-inline .book-btn {
+  flex: 2;
+  margin-top: 0;
+}
